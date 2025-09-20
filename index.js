@@ -12,9 +12,10 @@ app.get('/', (req, res) => {
         time: new Date().toISOString(), 
     });
 });
-
+app.listen(3000, '0.0.0.0', () => console.log('Server running'));
 app.get('/readyz', (req, res) => res.status(200).send('ready'));
 app.get('/healthz', (req, res) => res.status(200).send('ok'));
+
 
 app.listen(PORT, () => {
     console.log(`Example app listen on port ${PORT}!`);
